@@ -1,0 +1,24 @@
+# Checks the nine repositories with tests/lint.sh each time that one of them changes. The other
+# eight call this file.
+name: lint
+on:
+  push:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # the repository that changed, and blackarch-bootstrap, which has the test
+      - uses: actions/checkout@v7
+        with:
+          path: ${{ github.event.repository.name }}
+      - uses: actions/checkout@v7
+        if: github.event.repository.name != 'blackarch-bootstrap'
+        with:
+          repository: jhonf-monterog/blackarch-bootstrap
+          path: blackarch-bootstrap
+      - run: SRC="$PWD" blackarch-bootstrap/tests/lint.sh

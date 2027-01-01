@@ -1,0 +1,7 @@
+# what tests/tools.sh writes
+tests/results/
+
+# Editors
+.idea/
+*.swp
+*~

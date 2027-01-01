@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!--
+  noVNC in the whole page, with its best quality. One pixel of the desktop is one pixel of
+  the screen, also when the screen has scaling: noVNC alone would show it blurred.
+-->
+<title>BlackArch</title>
+<style>
+  body { margin: 0; overflow: hidden }
+  iframe { border: 0; transform-origin: 0 0 }
+</style>
+<iframe allowfullscreen></iframe>
+<script>
+  const desktop = document.querySelector('iframe'), ratio = devicePixelRatio
+  onresize = () => {
+    desktop.style.width = Math.floor(innerWidth * ratio) + 'px'
+    desktop.style.height = Math.floor(innerHeight * ratio) + 'px'
+    desktop.style.transform = `scale(${1 / ratio})`
+  }
+  onresize()
+  desktop.src = 'vnc.html?autoconnect=true&resize=remote&quality=9&compression=0'   // of noVNC
+</script>

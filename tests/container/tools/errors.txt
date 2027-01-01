@@ -1,0 +1,23 @@
+error while loading shared libraries:
+\.so[^ ]*: cannot open shared object file
+symbol lookup error|undefined symbol:
+version `[^']*' not found
+ModuleNotFoundError:|ImportError:
+SyntaxError:|IndentationError:|TabError:
+AttributeError:|NameError:|TypeError:
+DistributionNotFound:|PackageNotFoundError
+Can't locate .* in @INC
+loadable library and perl binaries are mismatched
+cannot load such file --
+Could not find .*gem|Gem::[A-Za-z]*Error
+Cannot find (module|package) '
+UnsupportedClassVersionError|NoClassDefFoundError|ClassNotFoundException|UnsatisfiedLinkError
+Unable to access jarfile|Could not find or load main class
+DllNotFoundException|TypeInitializationException|You must install .*\.NET
+bad interpreter:|cannot execute: required file not found|Exec format error
+^env: .*No such file or directory
+Could not (load|find) the Qt platform plugin
+could not be installed
+can't open file '[^']*'.*No such file or directory
+: line [0-9]+: .*: No such file or directory
+modules? (was|were) not installed|needs to be installed|[Mm]issing dependency:
