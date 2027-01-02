@@ -60,6 +60,9 @@ preflight() {
   command -v sudo >/dev/null ||
     die "Sudo is missing: as root, run pacman -S sudo and give your user sudo rights"
   command -v git >/dev/null || die "Git is missing: sudo pacman -S git"
+  # the copy in $INSTALL_DIR updates itself with git: a ZIP from GitHub cannot
+  [ -e "$SCRIPT_DIR/.git" ] ||
+    die "$SCRIPT_DIR is not a git clone, and it has to be one to update itself: git clone $REPO_URL/blackarch-bootstrap.git"
 }
 
 # sudo asks for the password once; this keeps it valid while the script and the modules run
