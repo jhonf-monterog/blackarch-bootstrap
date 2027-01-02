@@ -25,13 +25,7 @@ runuser --login tester --whitelist-environment DISPLAY --command '
   (sleep 3; exec urxvt -geometry 100x28+40+40) &
   exec dbus-run-session openbox-session' &
 
-# 4. The wallpaper, again each time the size changes
-while sleep 1; do
-  size="$(xrandr | head -n 1)"
-  if [ "$size" != "${painted:-}" ] && sh /home/tester/.fehbg 2>/dev/null; then painted=$size; fi
-done &
-
-# 5. noVNC, the web page that shows it. 127.0.0.1 and not localhost, which can be ::1, where
+# 4. noVNC, the web page that shows it. 127.0.0.1 and not localhost, which can be ::1, where
 # Xvnc does not listen
 cp /test/desktop/index.html /usr/share/webapps/novnc/index.html
 exec websockify --web /usr/share/webapps/novnc 6080 127.0.0.1:5900

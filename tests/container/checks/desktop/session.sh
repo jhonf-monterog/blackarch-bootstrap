@@ -20,3 +20,18 @@ check "The terminal has the BlackArch configuration" terminal_configuration
 
 wallpaper() { xprop -root _XROOTPMAP_ID | grep pixmap; }
 check "The desktop has a wallpaper" wallpaper
+
+# it is painted for one size of the screen: with another one (the window of a virtual machine,
+# the one of this browser), the session paints it again
+painted_again() {
+  local before
+  before="$(wallpaper)"
+  xrandr --size 1280x720
+  for _ in {1..20}; do
+    sleep 0.5
+    [ "$(wallpaper)" = "$before" ] || return 0
+  done
+  return 1
+}
+check "The wallpaper follows the size of the screen" painted_again
+xrandr --size 1920x1080
