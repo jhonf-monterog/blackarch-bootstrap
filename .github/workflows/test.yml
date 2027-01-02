@@ -17,16 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      # the repository that changed, and blackarch-bootstrap, which has the test. The name does
-      # not come from the event, because the one of the schedule does not say it
+      # the repository that changed. Its name does not come from the event, because the one of the
+      # schedule does not say it
       - id: repository
         run: echo "name=${GITHUB_REPOSITORY#*/}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: ${{ steps.repository.outputs.name }}
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
-        if: steps.repository.outputs.name != 'blackarch-bootstrap'
-        with:
-          repository: jhonf-monterog/blackarch-bootstrap
-          path: blackarch-bootstrap
+      # and the others, when they have a branch with the same name. blackarch-bootstrap has the tests
+      - run: |
+          url=https://github.com/jhonf-monterog/blackarch-bootstrap.git
+          [ -e blackarch-bootstrap ] || git clone --quiet --branch "$GITHUB_REF_NAME" $url || git clone --quiet $url
+          blackarch-bootstrap/tests/branches.sh "$GITHUB_REF_NAME"
       - run: SRC="$PWD" blackarch-bootstrap/tests/test.sh

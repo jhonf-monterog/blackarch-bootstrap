@@ -4,6 +4,7 @@
 #
 # Run by hand (Actions > tools > Run workflow), it can open only some tools, packages or
 # categories: the ones that failed, after a fix. It then shows more of what each failure wrote.
+# In a branch, it tests the branches of the other repositories with the same name, when they have it.
 name: tools
 on:
   schedule:
@@ -27,7 +28,12 @@ jobs:
       NAMES: ${{ inputs.names }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          path: blackarch-bootstrap
+      - run: blackarch-bootstrap/tests/branches.sh "$GITHUB_REF_NAME"
       - run: |
+          export SRC="$PWD"
+          cd blackarch-bootstrap
           if [ -n "$NAMES" ]; then
             read -r -a names <<< "$NAMES"
             DETAILS=200 tests/tools.sh "${names[@]}"
@@ -39,6 +45,6 @@ jobs:
           {
             echo "### ${NAMES:-Part ${{ matrix.part }} of 20}: what does not open"
             echo '```'
-            cat tests/results/* | grep ✖ || echo "The test stopped before it opened any tool"
+            cat blackarch-bootstrap/tests/results/* | grep ✖ || echo "The test stopped before it opened any tool"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

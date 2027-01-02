@@ -12,15 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      # the repository that changed, and blackarch-bootstrap, which has the test
+      # the repository that changed
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: ${{ github.event.repository.name }}
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
-        if: github.event.repository.name != 'blackarch-bootstrap'
-        with:
-          repository: jhonf-monterog/blackarch-bootstrap
-          path: blackarch-bootstrap
+      # and the others, when they have a branch with the same name. blackarch-bootstrap has the tests
+      - run: |
+          url=https://github.com/jhonf-monterog/blackarch-bootstrap.git
+          [ -e blackarch-bootstrap ] || git clone --quiet --branch "$GITHUB_REF_NAME" $url || git clone --quiet $url
+          blackarch-bootstrap/tests/branches.sh "$GITHUB_REF_NAME"
       - run: SRC="$PWD" blackarch-bootstrap/tests/lint.sh
         env:
           CHANGED: ${{ github.event.repository.name }}
