@@ -1,12 +1,13 @@
 # Installs everything in a clean Arch Linux with tests/test.sh: every Monday, to know when a
 # change of Arch Linux or of BlackArch breaks the installation, and each time that
-# blackarch-bootstrap or one of the two installers changes. The installers call this file.
+# blackarch-bootstrap or one of the two installers changes, in any branch: main only takes the
+# commits that passed. The installers call this file.
 name: test
 on:
   schedule:
     - cron: "1 0 * * 1"   # Mondays at 00:01 UTC
   push:
-    branches: [main]
+  pull_request:
   workflow_call:
   workflow_dispatch:
 permissions:
@@ -20,10 +21,10 @@ jobs:
       # not come from the event, because the one of the schedule does not say it
       - id: repository
         run: echo "name=${GITHUB_REPOSITORY#*/}" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: ${{ steps.repository.outputs.name }}
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         if: steps.repository.outputs.name != 'blackarch-bootstrap'
         with:
           repository: jhonf-monterog/blackarch-bootstrap

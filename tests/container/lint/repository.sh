@@ -38,6 +38,13 @@ check "No file that should be ignored is published" leftovers
 
 check "GitHub runs this check on each change" test -f .github/workflows/lint.yml
 
+# a version of an action can change what it runs, and a commit cannot
+fixed_actions() {
+  git grep --cached --line-number --extended-regexp 'uses: ' -- .github |
+    grep --invert-match --extended-regexp 'uses: (jhonf-monterog/|[^ ]+@[0-9a-f]{40}( |$))' | none
+}
+check "Every action of GitHub is a commit, and not a version" fixed_actions
+
 clean_lines() { git grep --cached -I --line-number --extended-regexp '[[:blank:]]+$|'$'\r' -- "${texts[@]}" | none; }
 check "No line ends with spaces" clean_lines
 

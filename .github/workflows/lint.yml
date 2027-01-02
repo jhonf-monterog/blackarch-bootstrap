@@ -13,10 +13,10 @@ jobs:
     timeout-minutes: 15
     steps:
       # the repository that changed, and blackarch-bootstrap, which has the test
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: ${{ github.event.repository.name }}
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         if: github.event.repository.name != 'blackarch-bootstrap'
         with:
           repository: jhonf-monterog/blackarch-bootstrap
