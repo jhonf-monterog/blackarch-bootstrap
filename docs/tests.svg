@@ -5,8 +5,8 @@
   style="background: #14161a; color-scheme: light;"
   version="1.1"
   width="1180px"
-  height="928px"
-  viewBox="0 0 1180 928"
+  height="982px"
+  viewBox="0 0 1180 982"
   content='&lt;mxfile host="Electron">
     &lt;diagram id="tests" name="Tests">
       &lt;mxGraphModel
@@ -20,7 +20,7 @@
         page="0"
         pageScale="1"
         pageWidth="1180"
-        pageHeight="928"
+        pageHeight="982"
         background="#14161a"
         math="0"
         shadow="0"
@@ -34,7 +34,7 @@
             style="rounded=0;html=0;fillColor=#14161a;strokeColor=none;locked=1;connectable=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="0" y="0" width="1180" height="928" as="geometry" />
+            &lt;mxGeometry x="0" y="0" width="1180" height="982" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="start"
@@ -90,7 +90,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#191c21;strokeColor=#3a414c;strokeWidth=1;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="420" y="40" width="720" height="848" as="geometry" />
+            &lt;mxGeometry x="420" y="40" width="720" height="902" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="container-title"
@@ -178,7 +178,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#191c21;strokeColor=#3a414c;strokeWidth=1;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="830" y="272" width="280" height="374" as="geometry" />
+            &lt;mxGeometry x="830" y="272" width="280" height="428" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="installation-title"
@@ -189,12 +189,36 @@
             &lt;mxGeometry x="22" y="14" width="236" height="24" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
-            id="file-fonts"
+            id="file-bash"
             parent="1"
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
             &lt;mxGeometry x="850" y="314" width="240" height="48" as="geometry" />
+          &lt;/mxCell>
+          &lt;mxCell
+            id="file-bash-title"
+            parent="file-bash"
+            style="text;html=0;strokeColor=none;fillColor=none;fontSize=15;fontColor=#ffffff;align=left;verticalAlign=middle;fontFamily=DejaVu Sans, Verdana, sans-serif;spacing=0;fontStyle=1;"
+            value="bash.sh"
+            vertex="1">
+            &lt;mxGeometry x="14" y="1.5" width="212" height="23" as="geometry" />
+          &lt;/mxCell>
+          &lt;mxCell
+            id="file-bash-text1"
+            parent="file-bash"
+            style="text;html=0;strokeColor=none;fillColor=none;fontSize=14;fontColor=#b9c0ca;align=left;verticalAlign=middle;fontFamily=DejaVu Sans, Verdana, sans-serif;spacing=0;fontStyle=0;"
+            value="bash and its prompt"
+            vertex="1">
+            &lt;mxGeometry x="14" y="23.5" width="212" height="22" as="geometry" />
+          &lt;/mxCell>
+          &lt;mxCell
+            id="file-fonts"
+            parent="1"
+            style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
+            value=""
+            vertex="1">
+            &lt;mxGeometry x="850" y="368" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="file-fonts-title"
@@ -218,7 +242,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="850" y="368" width="240" height="48" as="geometry" />
+            &lt;mxGeometry x="850" y="422" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="file-login-title"
@@ -242,7 +266,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="850" y="422" width="240" height="48" as="geometry" />
+            &lt;mxGeometry x="850" y="476" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="file-pacman-title"
@@ -266,7 +290,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="850" y="476" width="240" height="48" as="geometry" />
+            &lt;mxGeometry x="850" y="530" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="file-repositories-title"
@@ -290,7 +314,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="850" y="530" width="240" height="48" as="geometry" />
+            &lt;mxGeometry x="850" y="584" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="file-tools-title"
@@ -314,7 +338,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="850" y="584" width="240" height="48" as="geometry" />
+            &lt;mxGeometry x="850" y="638" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="file-vim-title"
@@ -338,7 +362,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#191c21;strokeColor=#3a414c;strokeWidth=1;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="830" y="664" width="280" height="212" as="geometry" />
+            &lt;mxGeometry x="830" y="718" width="280" height="212" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="desktop-checks-title"
@@ -354,7 +378,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="850" y="706" width="240" height="48" as="geometry" />
+            &lt;mxGeometry x="850" y="760" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="file-explorer-title"
@@ -373,24 +397,24 @@
             &lt;mxGeometry x="14" y="23.5" width="212" height="22" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
-            id="file-login"
+            id="file-login-desktop"
             parent="1"
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="850" y="760" width="240" height="48" as="geometry" />
+            &lt;mxGeometry x="850" y="814" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
-            id="file-login-title"
-            parent="file-login"
+            id="file-login-desktop-title"
+            parent="file-login-desktop"
             style="text;html=0;strokeColor=none;fillColor=none;fontSize=15;fontColor=#ffffff;align=left;verticalAlign=middle;fontFamily=DejaVu Sans, Verdana, sans-serif;spacing=0;fontStyle=1;"
             value="login.sh"
             vertex="1">
             &lt;mxGeometry x="14" y="1.5" width="212" height="23" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
-            id="file-login-text1"
-            parent="file-login"
+            id="file-login-desktop-text1"
+            parent="file-login-desktop"
             style="text;html=0;strokeColor=none;fillColor=none;fontSize=14;fontColor=#b9c0ca;align=left;verticalAlign=middle;fontFamily=DejaVu Sans, Verdana, sans-serif;spacing=0;fontStyle=0;"
             value="The login screen opens"
             vertex="1">
@@ -402,7 +426,7 @@
             style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#20242b;strokeColor=#4fb58f;strokeWidth=2;container=1;collapsible=0;"
             value=""
             vertex="1">
-            &lt;mxGeometry x="850" y="814" width="240" height="48" as="geometry" />
+            &lt;mxGeometry x="850" y="868" width="240" height="48" as="geometry" />
           &lt;/mxCell>
           &lt;mxCell
             id="file-session-title"
@@ -793,7 +817,7 @@
             parent="1"
             source="first"
             target="installation"
-            style="edgeStyle=none;html=0;strokeColor=#8b93a1;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.374332;entryDx=0;entryDy=0;"
+            style="edgeStyle=none;html=0;strokeColor=#8b93a1;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.327103;entryDx=0;entryDy=0;"
             edge="1">
             &lt;mxGeometry relative="1" as="geometry" />
           &lt;/mxCell>
@@ -802,7 +826,7 @@
             parent="1"
             source="second"
             target="installation"
-            style="edgeStyle=none;html=0;strokeColor=#8b93a1;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.882353;entryDx=0;entryDy=0;"
+            style="edgeStyle=none;html=0;strokeColor=#8b93a1;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.771028;entryDx=0;entryDy=0;"
             edge="1">
             &lt;mxGeometry relative="1" as="geometry" />
           &lt;/mxCell>
@@ -811,7 +835,7 @@
             parent="1"
             source="last"
             target="desktop-checks"
-            style="edgeStyle=none;html=0;strokeColor=#8b93a1;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.698113;entryDx=0;entryDy=0;"
+            style="edgeStyle=none;html=0;strokeColor=#8b93a1;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.443396;entryDx=0;entryDy=0;"
             edge="1">
             &lt;mxGeometry relative="1" as="geometry" />
           &lt;/mxCell>
@@ -917,7 +941,7 @@
       &lt;/mxGraphModel>
     &lt;/diagram>
   &lt;/mxfile>'>
-  <rect width="1180" height="928" fill="#14161a" />
+  <rect width="1180" height="982" fill="#14161a" />
   <rect x="40" y="40" width="320" height="206" rx="10" ry="10" fill="#191c21" stroke="#3a414c" stroke-width="1" />
   <text
     x="62"
@@ -950,7 +974,7 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
     text-anchor="end">result</text>
-  <rect x="420" y="40" width="720" height="848" rx="10" ry="10" fill="#191c21" stroke="#3a414c" stroke-width="1" />
+  <rect x="420" y="40" width="720" height="902" rx="10" ry="10" fill="#191c21" stroke="#3a414c" stroke-width="1" />
   <text
     x="442"
     y="71.76"
@@ -1007,7 +1031,7 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
     text-anchor="start">How the output looks</text>
-  <rect x="830" y="272" width="280" height="374" rx="10" ry="10" fill="#191c21" stroke="#3a414c" stroke-width="1" />
+  <rect x="830" y="272" width="280" height="428" rx="10" ry="10" fill="#191c21" stroke="#3a414c" stroke-width="1" />
   <text
     x="852"
     y="303.76"
@@ -1024,14 +1048,14 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="15px"
     font-weight="bold"
-    text-anchor="start">fonts.sh</text>
+    text-anchor="start">bash.sh</text>
   <text
     x="864"
     y="353.54"
     fill="#b9c0ca"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
-    text-anchor="start">The fonts</text>
+    text-anchor="start">bash and its prompt</text>
   <rect x="850" y="368" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
   <text
     x="864"
@@ -1040,14 +1064,14 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="15px"
     font-weight="bold"
-    text-anchor="start">login.sh</text>
+    text-anchor="start">fonts.sh</text>
   <text
     x="864"
     y="407.54"
     fill="#b9c0ca"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
-    text-anchor="start">The login screen settings</text>
+    text-anchor="start">The fonts</text>
   <rect x="850" y="422" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
   <text
     x="864"
@@ -1056,14 +1080,14 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="15px"
     font-weight="bold"
-    text-anchor="start">pacman.sh</text>
+    text-anchor="start">login.sh</text>
   <text
     x="864"
     y="461.54"
     fill="#b9c0ca"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
-    text-anchor="start">pacman, BlackArch and yay</text>
+    text-anchor="start">The login screen settings</text>
   <rect x="850" y="476" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
   <text
     x="864"
@@ -1072,14 +1096,14 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="15px"
     font-weight="bold"
-    text-anchor="start">repositories.sh</text>
+    text-anchor="start">pacman.sh</text>
   <text
     x="864"
     y="515.54"
     fill="#b9c0ca"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
-    text-anchor="start">The repositories in /opt</text>
+    text-anchor="start">pacman, BlackArch and yay</text>
   <rect x="850" y="530" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
   <text
     x="864"
@@ -1088,14 +1112,14 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="15px"
     font-weight="bold"
-    text-anchor="start">tools.sh</text>
+    text-anchor="start">repositories.sh</text>
   <text
     x="864"
     y="569.54"
     fill="#b9c0ca"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
-    text-anchor="start">The tools and their menu</text>
+    text-anchor="start">The repositories in /opt</text>
   <rect x="850" y="584" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
   <text
     x="864"
@@ -1104,39 +1128,39 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="15px"
     font-weight="bold"
-    text-anchor="start">vim.sh</text>
+    text-anchor="start">tools.sh</text>
   <text
     x="864"
     y="623.54"
     fill="#b9c0ca"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
+    text-anchor="start">The tools and their menu</text>
+  <rect x="850" y="638" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
+  <text
+    x="864"
+    y="656.4"
+    fill="#ffffff"
+    font-family="'DejaVu Sans', Verdana, sans-serif"
+    font-size="15px"
+    font-weight="bold"
+    text-anchor="start">vim.sh</text>
+  <text
+    x="864"
+    y="677.54"
+    fill="#b9c0ca"
+    font-family="'DejaVu Sans', Verdana, sans-serif"
+    font-size="14px"
     text-anchor="start">vim and its plugins</text>
-  <rect x="830" y="664" width="280" height="212" rx="10" ry="10" fill="#191c21" stroke="#3a414c" stroke-width="1" />
+  <rect x="830" y="718" width="280" height="212" rx="10" ry="10" fill="#191c21" stroke="#3a414c" stroke-width="1" />
   <text
     x="852"
-    y="695.76"
+    y="749.76"
     fill="#ffffff"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="16px"
     font-weight="bold"
     text-anchor="start">checks/desktop/</text>
-  <rect x="850" y="706" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
-  <text
-    x="864"
-    y="724.4"
-    fill="#ffffff"
-    font-family="'DejaVu Sans', Verdana, sans-serif"
-    font-size="15px"
-    font-weight="bold"
-    text-anchor="start">explorer.sh</text>
-  <text
-    x="864"
-    y="745.54"
-    fill="#b9c0ca"
-    font-family="'DejaVu Sans', Verdana, sans-serif"
-    font-size="14px"
-    text-anchor="start">The file manager opens</text>
   <rect x="850" y="760" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
   <text
     x="864"
@@ -1145,14 +1169,14 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="15px"
     font-weight="bold"
-    text-anchor="start">login.sh</text>
+    text-anchor="start">explorer.sh</text>
   <text
     x="864"
     y="799.54"
     fill="#b9c0ca"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
-    text-anchor="start">The login screen opens</text>
+    text-anchor="start">The file manager opens</text>
   <rect x="850" y="814" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
   <text
     x="864"
@@ -1161,10 +1185,26 @@
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="15px"
     font-weight="bold"
-    text-anchor="start">session.sh</text>
+    text-anchor="start">login.sh</text>
   <text
     x="864"
     y="853.54"
+    fill="#b9c0ca"
+    font-family="'DejaVu Sans', Verdana, sans-serif"
+    font-size="14px"
+    text-anchor="start">The login screen opens</text>
+  <rect x="850" y="868" width="240" height="48" rx="10" ry="10" fill="#20242b" stroke="#4fb58f" stroke-width="2" />
+  <text
+    x="864"
+    y="886.4"
+    fill="#ffffff"
+    font-family="'DejaVu Sans', Verdana, sans-serif"
+    font-size="15px"
+    font-weight="bold"
+    text-anchor="start">session.sh</text>
+  <text
+    x="864"
+    y="907.54"
     fill="#b9c0ca"
     font-family="'DejaVu Sans', Verdana, sans-serif"
     font-size="14px"
