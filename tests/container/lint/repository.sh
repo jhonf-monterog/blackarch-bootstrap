@@ -25,7 +25,11 @@ none() { ! grep .; }   # fails, and shows them, if it reads any line
 says_what_it_is() { grep "^# $NAME$" README.md && grep --quiet blackarch-bootstrap README.md; }
 check "README.md says what it is" says_what_it_is
 
-check "It has the license of the nine repositories" cmp LICENSE "$REPOSITORIES/blackarch-bootstrap/LICENSE"
+shared() {
+  local file
+  for file in LICENSE .github/SECURITY.md .github/CONTRIBUTING.md; do cmp "$file" "$REPOSITORIES/blackarch-bootstrap/$file" || return; done
+}
+check "It has the license and the guides of the nine repositories" shared
 
 main_branch() { ! git show-ref --verify --quiet refs/heads/master; }
 check "Its branch is main, not master" main_branch
@@ -101,5 +105,8 @@ if [ ${#pythons[@]} -gt 0 ]; then
   # mistakes, bugs, old syntax, order of the imports, and functions that do too much
   check "Ruff finds nothing in the Python programs" \
     ruff check --quiet --no-cache --isolated --line-length 120 --select E,F,W,B,C90,I,PLR0912,PLR0915,RUF,SIM,UP "${pythons[@]}"
+fi
+if [ -d scripts/tests ]; then
+  check "Its own tests pass (scripts/tests)" env PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s scripts/tests
 fi
 if [ ${#xmls[@]} -gt 0 ]; then check "The XML files are valid" xmllint --noout --nonet "${xmls[@]}"; fi
