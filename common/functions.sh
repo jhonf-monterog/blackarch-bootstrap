@@ -56,10 +56,80 @@ as_owner() {   # PATH COMMAND...
   esac
 }
 
+# reads PATH as the user, or as root when the user cannot
+as_reader() {   # PATH COMMAND...
+  if [ -r "$1" ]; then "${@:2}"; else sudo "${@:2}"; fi
+}
+exists() { as_reader "$1" test -e "$1" || as_reader "$1" test -L "$1"; }   # PATH
+same() { as_reader "$2" diff --recursive --brief --no-dereference "$1" "$2" >/dev/null 2>&1; }   # SRC PATH
+
+# what the user had is not lost when a file is replaced. $KEPT has:
+#   installed/PATH    each file as it was installed the last time
+#   copies/RUN/PATH   what each run replaced or deleted that was of the user; copies.tsv has the list
+#   yours             the paths that the user took back (--restore), which are not replaced again
+KEPT=/var/lib/blackarch-bootstrap
+export RUN="${RUN:-$(date +%Y%m%d-%H%M%S)}"
+
+# PATH is of the user when it is not what goes there now (SRC), nor what was installed the last
+# time. When that is not known, nor any other version of SRC
+is_yours() {   # SRC PATH
+  if ! exists "$2" || same "$1" "$2"; then return 1; fi
+  if [ -e "$KEPT/installed$2" ]; then
+    ! same "$KEPT/installed$2" "$2"
+  else
+    ! sudo git -C "$(dirname "$1")" cat-file -e "$(as_reader "$2" git hash-object -- "$2" 2>/dev/null)" 2>/dev/null
+  fi
+}
+
+keep_copy() {   # PATH
+  local copy="$KEPT/copies/$RUN$1"
+  # only root reads them: they can come from a private directory
+  { sudo install -d "$KEPT" && sudo install -d -m 700 "$KEPT/copies" && sudo install -d "$(dirname "$copy")" &&
+    sudo cp -a -- "$1" "$copy" && printf '%s\t%s\n' "$RUN" "$1" | sudo tee -a "$KEPT/copies.tsv" >/dev/null; } ||
+    die "Copy of your $1: it could not be made, so the file was not replaced"
+  result "Copy of your $1"
+}
+
+# what the user took back stays there until the user deletes it
+taken_back() {   # PATH
+  grep -qxF -- "$1" "$KEPT/yours" 2>/dev/null || return 1
+  if exists "$1"; then return 0; fi
+  { grep -vxF -- "$1" "$KEPT/yours" || true; } | sudo tee "$KEPT/yours.new" >/dev/null
+  sudo mv "$KEPT/yours.new" "$KEPT/yours"
+  return 1
+}
+
+# the part that put and put_directory share: it fails when PATH has to stay as it is
+make_room() {   # SRC PATH
+  if taken_back "$2"; then result "$2 is yours: it stays"; return 1; fi
+  if is_yours "$1" "$2"; then keep_copy "$2"; fi
+}
+remember() {   # SRC PATH
+  if same "$1" "$KEPT/installed$2"; then return 0; fi
+  sudo install -d "$(dirname "$KEPT/installed$2")"
+  sudo rm -rf "$KEPT/installed$2"
+  sudo cp -dR "$1" "$KEPT/installed$2"
+}
+
 # copies SRC to DST, which is replaced if it exists. Without MODE: 755 if SRC can be run, or 644
 put() {   # SRC DST [MODE]
   local mode=${3:-644}
   if [ $# -eq 2 ] && [ -x "$1" ]; then mode=755; fi
+  make_room "$1" "$2" || return 0
   as_owner "$2" install -D -m "$mode" "$1" "$2" || die "File $2: it could not be copied"
+  remember "$1" "$2"
   result "File $2"
 }
+
+# the same with a directory that is a single thing, like a theme: it is replaced whole, so
+# nothing of an older version stays
+put_directory() {   # SRC DST
+  make_room "$1" "$2" || return 0
+  { as_owner "$2" mkdir -p "$(dirname "$2")" && as_owner "$2" rm -rf "$2" && as_owner "$2" cp -dR "$1" "$2"; } ||
+    die "Directory $2: it could not be copied"
+  remember "$1" "$2"
+  result "Directory $2"
+}
+
+# deletes what is there, with a copy
+take_away() { keep_copy "$1"; as_owner "$1" rm -rf "$1"; }   # PATH
