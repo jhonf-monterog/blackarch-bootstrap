@@ -33,6 +33,20 @@ self_update() {
   result "Repository $INSTALL_DIR"
 }
 
+# a clone made with SSH downloads with the keys of its user, and root, who updates the copy in
+# $INSTALL_DIR, does not have them: git@github.com:USER/REPO.git -> https://github.com/USER/REPO.git
+use_https() {   # DIRECTORY
+  local url
+  url="$(rgit -C "$1" remote get-url origin 2>/dev/null)" || return 0
+  case $url in
+    ssh://*) url="${url#ssh://}"; url="https://${url#*@}" ;;
+    *://* | /* | .*) return 0 ;;
+    *@*:*) url="${url#*@}"; url="https://${url%%:*}/${url#*:}" ;;
+    *) return 0 ;;
+  esac
+  rgit -C "$1" remote set-url origin "$url"
+}
+
 # this repository in $INSTALL_DIR, owned by root and not writable by others:
 # blackarch-update runs it, and the clone it was run from can be deleted
 install_self() {
@@ -42,6 +56,7 @@ install_self() {
   sudo cp -a "$SCRIPT_DIR/." "$INSTALL_DIR.new"
   sudo chown -R root:root "$INSTALL_DIR.new"
   readable "$INSTALL_DIR.new"
+  use_https "$INSTALL_DIR.new"
   sudo rm -rf "$INSTALL_DIR"
   sudo mv "$INSTALL_DIR.new" "$INSTALL_DIR"
   info "$(version_of "$INSTALL_DIR")"
