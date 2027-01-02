@@ -55,8 +55,9 @@ $ ./lint.sh
 ```
 
 `test.sh` only opens a few BlackArch tools. To find the ones that do not open, `tools.sh` installs each one in a clean
-container and opens it, without network. You can choose tools or categories of the menu; all of them take hours and
-download about 30 GB.
+container and opens it as the menu does, with its help when it has one, without network. You can choose tools or
+categories of the menu; all of them take hours and download about 30 GB. GitHub opens all of them every Monday, in
+20 parts at once.
 
 ```bash
 $ ./tools.sh expose

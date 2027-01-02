@@ -1,0 +1,29 @@
+# Opens every BlackArch tool with tests/tools.sh, every Monday: each one as the menu opens it,
+# with its help when it has one. All of them take hours, so they go in 20 parts at once. The
+# tools that do not open are in the summary of the run.
+name: tools
+on:
+  schedule:
+    - cron: "31 0 * * 1"   # Mondays at 00:31 UTC, after the test of the installation
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v7
+      - run: PART=${{ matrix.part }}/20 tests/tools.sh
+      - if: failure()
+        run: |
+          {
+            echo "### Part ${{ matrix.part }} of 20: what does not open"
+            echo '```'
+            cat tests/results/* | grep ✖ || echo "The test stopped before it opened any tool"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

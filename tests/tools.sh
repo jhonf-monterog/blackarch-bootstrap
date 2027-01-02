@@ -5,6 +5,12 @@
 #   ./tools.sh                all of them: it takes hours and downloads about 30 GB
 #   ./tools.sh NAME...        only these tools, packages or categories of the menu
 #   ./tools.sh --continue     the ones that were left when the last test of all of them stopped
+#   PART=3/20 ./tools.sh      the third of 20 parts of them: GitHub opens the 20 at once every
+#                             Monday (.github/workflows/tools.yml)
+#
+# A tool opens as the menu opens it: with its help, when the catalog has the option that shows
+# it, and without arguments when it does not. It passes if no program or library is missing
+# and it does not crash.
 #
 # Each package is installed in a container of its own, as clean as a new installation: in a
 # shared one, what a package installs would hide what another one lacks. The tools open there
@@ -51,6 +57,13 @@ step "2/3  Open the tools"
 continue=0
 if [ "${1:-}" = --continue ]; then continue=1; shift; fi
 packages="$(docker run --rm --label "$LABEL" "$TOOLS" bash /test/tools/packages.sh "$@")"
+# PART=N/TOTAL: one package of each TOTAL, from the Nth one. All the parts together have them all
+if [[ ${PART:-} =~ ^([0-9]+)/([1-9][0-9]*)$ ]]; then
+  packages="$(awk -v part="${BASH_REMATCH[1]}" -v total="${BASH_REMATCH[2]}" 'NR % total == part % total' <<< "$packages")"
+elif [ -n "${PART:-}" ]; then
+  fail "PART is NUMBER/TOTAL, like 3/20, and not $PART"
+  exit 1
+fi
 mkdir -p "$RESULTS"
 if [ $continue = 1 ]; then
   packages="$(comm -23 <(sort <<< "$packages") <(find "$RESULTS" -type f -printf '%f\n' | sort))"
