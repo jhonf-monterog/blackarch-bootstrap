@@ -27,9 +27,9 @@ check "README.md says what it is" says_what_it_is
 
 shared() {
   local file
-  for file in LICENSE .github/SECURITY.md .github/CONTRIBUTING.md; do cmp "$file" "$REPOSITORIES/blackarch-bootstrap/$file" || return; done
+  for file in LICENSE .github/SECURITY.md; do cmp "$file" "$REPOSITORIES/blackarch-bootstrap/$file" || return; done
 }
-check "It has the license and the guides of the nine repositories" shared
+check "It has the license and the security policy of the nine repositories" shared
 
 main_branch() { ! git show-ref --verify --quiet refs/heads/master; }
 check "Its branch is main, not master" main_branch

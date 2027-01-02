@@ -102,5 +102,4 @@ $ ./tools.sh code-audit
 $ ./tools.sh
 ```
 
-To propose a change, see [CONTRIBUTING.md](.github/CONTRIBUTING.md), and to tell about a vulnerability,
-[SECURITY.md](.github/SECURITY.md).
+To tell about a vulnerability, see [SECURITY.md](.github/SECURITY.md).
