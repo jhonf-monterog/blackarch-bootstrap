@@ -24,6 +24,9 @@ check "Root cannot run it" refuses "not as root" blackarch-update
 check "Two updates cannot run at once" refuses "Another installation or update is running" \
   flock --nonblock /opt runuser --login tester --command blackarch-update
 
+check "Without network, it stops before it changes the system" refuses "Cannot reach the mirrors" \
+  unshare --net runuser --login tester --command blackarch-update
+
 # the checks of steps/checks.sh, in a computer that is not this one
 as_if() {   # COMMANDS
   as_tester "set -u; COMMAND=x SCRIPT_DIR=/opt/blackarch-bootstrap INSTALL_DIR=/nothing NEEDED_GB=5

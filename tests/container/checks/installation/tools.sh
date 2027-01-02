@@ -36,6 +36,7 @@ check "An isolated tool takes its new version when it opens" new_version
 check "A Python library installs" installs jeangrey /var/lib/apps/envs/jeangrey
 python_library() { as_tester /opt/apps/jeangrey/run.sh | grep "is loaded"; }
 check "A Python library opens a console" python_library
+rm -f /home/tester/.python_history
 
 check "A directory tool installs" installs tsh-sctp /usr/share/tsh-sctp
 check "A directory tool opens its directory" as_tester "/opt/apps/tsh-sctp/run.sh | grep Makefile"
@@ -44,6 +45,9 @@ check "A directory tool opens by its name with sudo" as_tester "sudo tsh-sctp | 
 
 # run.sh has a function with this name
 check "A tool with the name of a shell function installs" installs prepare /var/lib/apps/envs/hashcat-utils
+
+removes() { /opt/apps/prepare/run.sh --remove && [ ! -e /var/lib/apps/envs/hashcat-utils ]; }
+check "An isolated tool is removed" removes
 
 shortcuts() {
   ! grep -L "^DIRECTORY=''$" /opt/apps/*/run.sh | cut --delimiter / --fields 4 |

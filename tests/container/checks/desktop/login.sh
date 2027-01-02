@@ -4,11 +4,13 @@
 
 . /test/common/functions.sh
 
+GREETER="$(sed --quiet 's/^greeter=//p' /etc/lxdm/lxdm.conf)"
 login_screen() {
-  timeout 25 xinit /usr/lib/lxdm/lxdm-greeter-gtk -- /usr/bin/Xvnc :2 -localhost -SecurityTypes None &
+  timeout 25 xinit "$GREETER" -- /usr/bin/Xvnc :2 -localhost -SecurityTypes None &
   for _ in {1..20}; do
     sleep 1
     DISPLAY=:2 xprop -name lxdm-greeter-gtk WM_CLASS && break
-  done && pkill lxdm-greeter
+  done && DISPLAY=:2 setxkbmap -query > /test/keyboard && pkill lxdm-greeter
 }
 check "The login screen opens" login_screen
+check "The login screen has the Spanish keyboard" grep "layout: *es" /test/keyboard

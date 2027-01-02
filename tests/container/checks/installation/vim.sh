@@ -19,3 +19,10 @@ opens() {   # FILE CONTENT
 }
 check "Vim opens Python files without errors" opens /tmp/test.py "import os"
 check "Vim opens C files without errors" opens /tmp/test.c "int main;"
+
+reads_the_one_of_the_user() {
+  as_tester "echo 'let g:of_the_user = 1' > ~/.vimrc.local
+    vim -es -i NONE -u ~/.vimrc -c 'redir! > /tmp/vim' -c 'echo g:of_the_user' -c 'redir END' -c 'qa!'; rm ~/.vimrc.local"
+  grep 1 /tmp/vim
+}
+check "Vim reads .vimrc.local" reads_the_one_of_the_user
