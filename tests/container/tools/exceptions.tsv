@@ -3,3 +3,4 @@
 #   what it writes: a regular expression, like the ones of errors.txt
 #   why it is not a failure
 missionplanner	DllNotFoundException|TypeInitializationException	its window opens: they are its maps, which the package lacks, and parts that only exist on Windows
+bdfproxy	/proc/sys/net/ipv4/ip_forward: Permission denied	its proxy starts all the same: what only root may do is turn on the forwarding of packets of the system, which it tries every time it starts
