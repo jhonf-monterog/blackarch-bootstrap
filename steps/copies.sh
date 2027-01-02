@@ -2,8 +2,7 @@
 #
 # copies.sh - gives back the files of the user that were replaced (not run on its own).
 
-# the runs that made a copy of each path, one line for each path: RUN PATH
-first_copies() { awk -F '\t' '!seen[$2]++' "$KEPT/copies.tsv" 2>/dev/null || true; }
+# the last copy of each path: RUN PATH WHEN
 last_copies() { { tac "$KEPT/copies.tsv" 2>/dev/null || true; } | awk -F '\t' '!seen[$2]++'; }
 
 put_back() {   # RUN PATH

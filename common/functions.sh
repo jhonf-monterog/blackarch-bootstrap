@@ -65,7 +65,8 @@ same() { as_reader "$2" diff --recursive --brief --no-dereference "$1" "$2" >/de
 
 # what the user had is not lost when a file is replaced. $KEPT has:
 #   installed/PATH    each file as it was installed the last time
-#   copies/RUN/PATH   what each run replaced or deleted that was of the user; copies.tsv has the list
+#   copies/RUN/PATH   what each run replaced or deleted that was of the user. copies.tsv has the list,
+#                     and whether it was there "before" the installation or was "changed" later
 #   yours             the paths that the user took back (--restore), which are not replaced again
 KEPT=/var/lib/blackarch-bootstrap
 export RUN="${RUN:-$(date +%Y%m%d-%H%M%S)}"
@@ -82,10 +83,11 @@ is_yours() {   # SRC PATH
 }
 
 keep_copy() {   # PATH
-  local copy="$KEPT/copies/$RUN$1"
+  local copy="$KEPT/copies/$RUN$1" when=before
+  if [ -e "$KEPT/installed$1" ]; then when=changed; fi
   # only root reads them: they can come from a private directory
   { sudo install -d "$KEPT" && sudo install -d -m 700 "$KEPT/copies" && sudo install -d "$(dirname "$copy")" &&
-    sudo cp -a -- "$1" "$copy" && printf '%s\t%s\n' "$RUN" "$1" | sudo tee -a "$KEPT/copies.tsv" >/dev/null; } ||
+    sudo cp -a -- "$1" "$copy" && printf '%s\t%s\t%s\n' "$RUN" "$1" $when | sudo tee -a "$KEPT/copies.tsv" >/dev/null; } ||
     die "Copy of your $1: it could not be made, so the file was not replaced"
   result "Copy of your $1"
 }

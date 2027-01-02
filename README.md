@@ -45,7 +45,16 @@ $ blackarch-update --restore
 $ blackarch-update --restore ~/.bashrc
 ```
 
-## 4. If something fails
+## 4. Uninstall
+
+```bash
+$ blackarch-update --uninstall
+```
+
+It asks before changing anything. Then it removes the desktop, the BlackArch tools and the packages that were not in
+your computer before, and puts back the files that were replaced. Your own files stay.
+
+## 5. If something fails
 
 Nothing is left half done: fix the cause and run the same command again. At the end, the lines with *FAILED* say what
 failed, and the last one where the whole log is.
@@ -58,10 +67,10 @@ failed, and the last one where the whole log is.
 | *Could not update /opt/...* | Somebody changed the files of that directory: `sudo git -C /opt/... status` shows them |
 | A tool does not open | Open it from a terminal, to see why, and [tell it here](https://github.com/jhonf-monterog/blackarch-packages-installer/issues) |
 
-## 5. Test
+## 6. Test
 
-Installs everything in a clean Arch Linux container (requires Docker), updates it and checks the result, without
-changing your system.
+Installs everything in a clean Arch Linux container (requires Docker), updates it, uninstalls it, installs it again and
+checks the result of each thing, without changing your system.
 
 ```bash
 $ cd tests
@@ -73,7 +82,7 @@ at <http://localhost:6080>; if not, it shows what failed. GitHub also runs it ev
 blackarch-bootstrap or an installer changes, before the change gets to `main`.
 
 <!-- To edit the diagram, open docs/tests.svg in https://app.diagrams.net and save it. -->
-![test.sh creates the container and runs main.sh inside it, which installs everything, checks it, updates it, checks it again, opens the desktop and checks it](docs/tests.svg)
+![test.sh creates the container and runs main.sh inside it, which installs everything, checks it, updates it, checks it again, uninstalls it, checks that nothing is left, installs it again, opens the desktop and checks it](docs/tests.svg)
 
 `lint.sh` checks how the repositories are made, without installing anything: their scripts, their files and that
 they fit together. GitHub also runs it on each change.

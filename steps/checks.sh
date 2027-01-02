@@ -11,6 +11,7 @@ it asks for your password once, for sudo, and then nothing else.
 
   --restore            show which files of yours were replaced
   --restore FILE...    put yours back, and do not replace them again
+  --uninstall          remove everything that this installed, and put your files back
   -h, --help           show this help, and change nothing
 
 It needs Arch Linux on a 64-bit Intel or AMD processor, and ${NEEDED_GB} GB free the first time.
@@ -25,6 +26,7 @@ read_options() {   # [OPTION]...
   [ $# -gt 0 ] || return 0
   case $1 in
     -h | --help) usage; exit 0 ;;
+    --uninstall) ACTION=uninstall ;;
     --restore) ACTION=restore; FILES=("${@:2}") ;;
     *) usage >&2; die "Unknown option: $1" ;;
   esac

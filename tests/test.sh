@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 #
-# Installs everything in a clean Arch Linux container, updates it and checks the result.
-# The container, blackarch, stays running, with its desktop at http://localhost:6080;
-# the next test replaces it.
+# Installs everything in a clean Arch Linux container, updates it, uninstalls it, installs it
+# again and checks the result of each thing. The container, blackarch, stays running, with its
+# desktop at http://localhost:6080; the next test replaces it.
 #
 # This script runs on your computer; what runs inside the container is in container/:
 #   main.sh   the test, step by step
 #   setup.sh  leaves the container like a freshly installed Arch Linux
 #   checks/   the checks, one script for each topic: installation/, after installing and
-#             after updating, and desktop/, at the end, with the desktop open
+#             after updating; uninstall/, after uninstalling, and desktop/, at the end, with
+#             the desktop open
 #   common/   what all the checks use, and how the output looks
 #   desktop/  the desktop in the browser
 #

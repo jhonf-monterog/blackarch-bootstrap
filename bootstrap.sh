@@ -15,6 +15,7 @@
 #   - exits with 0 if everything went well, 2 if it finished but something failed
 #     (the next module runs), or another code if it had to stop (the rest does not run)
 #   - can be run again to apply its current version: that is how the system is updated
+#   - has an uninstall.sh, which undoes what is not copying files: bootstrap removes those before
 #
 # This repository and the modules are kept in /opt, so the clone this was run from
 # can be deleted. They belong to root: blackarch-update runs them and they use sudo.
@@ -51,6 +52,7 @@ if [ "$SCRIPT_DIR" = "$INSTALL_DIR" ]; then INSTALLED=1; COMMAND=blackarch-updat
 . "$SCRIPT_DIR/steps/checks.sh"
 . "$SCRIPT_DIR/steps/repositories.sh"
 . "$SCRIPT_DIR/steps/copies.sh"
+. "$SCRIPT_DIR/steps/uninstall.sh"
 
 # ---------------------------------------------------------------------------
 
@@ -129,6 +131,7 @@ remove_old_logs
 # what the last run did, one line for each thing: tests/ shows it while it runs
 REPORT="${STATE_DIR}/report"
 echo blackarch-bootstrap > "$REPORT"
+if [ "$ACTION" = uninstall ]; then uninstall; exit "$FAILED"; fi
 self_update
 # without pipefail here: the exit code is main's
 set +o pipefail

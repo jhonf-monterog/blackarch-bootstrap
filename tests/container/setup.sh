@@ -29,3 +29,11 @@ for repo in $(basename --multiple --suffix .git /test/repos/*.git); do
   run "Copy of $repo instead of the one on GitHub" \
     git config --system "url.file:///test/repos/$repo.insteadOf" "https://github.com/jhonf-monterog/$repo"
 done
+
+# what there is before the installation, for checks/uninstall
+before() {
+  pacman -Qq > /test/packages
+  cp /etc/pacman.conf /home/tester/.bashrc /test/
+  . /test/common/files.sh && without_package > /test/files
+}
+run "List of what there is" before
