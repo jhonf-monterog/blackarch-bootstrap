@@ -41,7 +41,8 @@ $ ./test.sh
 ```
 
 If everything is correct, it ends with *Everything passed*, and you can use the desktop of the container in your browser,
-at <http://localhost:6080>; if not, it shows what failed.
+at <http://localhost:6080>; if not, it shows what failed. GitHub also runs it every Monday and each time that
+blackarch-bootstrap or an installer changes.
 
 <!-- To edit the diagram, open docs/tests.svg in https://app.diagrams.net and save it. -->
 ![test.sh creates the container and runs main.sh inside it, which installs everything, checks it, updates it, checks it again, opens the desktop and checks it](docs/tests.svg)

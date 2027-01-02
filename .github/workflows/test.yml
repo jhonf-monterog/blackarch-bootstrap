@@ -1,0 +1,31 @@
+# Installs everything in a clean Arch Linux with tests/test.sh: every Monday, to know when a
+# change of Arch Linux or of BlackArch breaks the installation, and each time that
+# blackarch-bootstrap or one of the two installers changes. The installers call this file.
+name: test
+on:
+  schedule:
+    - cron: "1 0 * * 1"   # Mondays at 00:01 UTC
+  push:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # the repository that changed, and blackarch-bootstrap, which has the test. The name does
+      # not come from the event, because the one of the schedule does not say it
+      - id: repository
+        run: echo "name=${GITHUB_REPOSITORY#*/}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          path: ${{ steps.repository.outputs.name }}
+      - uses: actions/checkout@v7
+        if: steps.repository.outputs.name != 'blackarch-bootstrap'
+        with:
+          repository: jhonf-monterog/blackarch-bootstrap
+          path: blackarch-bootstrap
+      - run: SRC="$PWD" blackarch-bootstrap/tests/test.sh
