@@ -131,5 +131,11 @@ put_directory() {   # SRC DST
   result "Directory $2"
 }
 
-# deletes what is there, with a copy
-take_away() { keep_copy "$1"; as_owner "$1" rm -rf "$1"; }   # PATH
+# deletes what is in the way, with a copy
+take_away() {   # PATH
+  if ! exists "$1"; then return 0; fi
+  if taken_back "$1"; then result "$1 is yours: it stays"; return 0; fi
+  keep_copy "$1"
+  as_owner "$1" rm -rf "$1" || die "$1: it could not be deleted"
+  result "Removal of $1"
+}
