@@ -23,6 +23,16 @@ check "An isolated tool opens by its name with sudo" as_tester "sudo a2sv --vers
 # on the desktop (DISPLAY), a tool without a terminal opens one: not when a program talks to it
 check "An isolated tool reads what another program sends it" as_tester "echo | DISPLAY=:9 a2sv --version"
 
+# a new version is looked for once a day: as if this one were older and from two days ago
+new_version() {
+  local env=/var/lib/apps/envs/a2sv/env.txt
+  sed -i -E 's/\<a2sv=[^ ]+/a2sv=1-1/' "$env"
+  grep -q '\<a2sv=1-1\>' "$env" || return 1
+  touch --date "2 days ago" "$env"
+  as_tester "/opt/apps/a2sv/run.sh --version" && ! grep '\<a2sv=1-1\>' "$env"
+}
+check "An isolated tool takes its new version when it opens" new_version
+
 check "A Python library installs" installs jeangrey /var/lib/apps/envs/jeangrey
 python_library() { as_tester /opt/apps/jeangrey/run.sh | grep "is loaded"; }
 check "A Python library opens a console" python_library
