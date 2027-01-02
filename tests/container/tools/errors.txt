@@ -15,6 +15,7 @@ UnsupportedClassVersionError|NoClassDefFoundError|ClassNotFoundException|Unsatis
 Unable to access jarfile|Could not find or load main class
 DllNotFoundException|TypeInitializationException|You must install .*\.NET
 bad interpreter:|cannot execute: required file not found|Exec format error
+^sh: line 1: .*: (command not found|Permission denied)$
 ^env: .*No such file or directory
 Could not (load|find) the Qt platform plugin
 could not be installed

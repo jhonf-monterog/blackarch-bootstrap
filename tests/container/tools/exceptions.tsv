@@ -1,0 +1,5 @@
+# What a tool writes that is in errors.txt and is not a failure in it. Columns, separated by tabs:
+#   tool
+#   what it writes: a regular expression, like the ones of errors.txt
+#   why it is not a failure
+missionplanner	DllNotFoundException|TypeInitializationException	its window opens: they are its maps, which the package lacks, and parts that only exist on Windows

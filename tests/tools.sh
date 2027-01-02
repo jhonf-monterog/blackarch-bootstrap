@@ -7,6 +7,7 @@
 #   ./tools.sh --continue     the ones that were left when the last test of all of them stopped
 #   PART=3/20 ./tools.sh      the third of 20 parts of them: GitHub opens the 20 at once every
 #                             Monday (.github/workflows/tools.yml)
+#   DETAILS=200 ./tools.sh    with the last 200 lines of what each failure wrote, and not 20
 #
 # A tool opens as the menu opens it: with its help, when the catalog has the option that shows
 # it, and without arguments when it does not. It passes if no program or library is missing
@@ -75,7 +76,7 @@ open_package() {   # PACKAGE
   local text
   text="$(docker run --rm --label "$LABEL" --hostname blackarch "${PRIVILEGES[@]}" \
     --memory 4g --pids-limit 3000 --shm-size 256m \
-    --volume /var/lib/apps --volume "$CACHE:/var/cache/pacman/pkg" --env LIVE --env WIDTH \
+    --volume /var/lib/apps --volume "$CACHE:/var/cache/pacman/pkg" --env LIVE --env WIDTH --env DETAILS \
     "$TOOLS" bash /test/tools/package.sh "$1" 2>&1)" ||
     text+=$'\n'"$(fail "The container of $1 stopped")"
   echo "$text" | tee "$RESULTS/$1"

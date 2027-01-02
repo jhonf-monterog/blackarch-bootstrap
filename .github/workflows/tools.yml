@@ -1,11 +1,18 @@
 # Opens every BlackArch tool with tests/tools.sh, every Monday: each one as the menu opens it,
 # with its help when it has one. All of them take hours, so they go in 20 parts at once. The
 # tools that do not open are in the summary of the run.
+#
+# Run by hand (Actions > tools > Run workflow), it can open only some tools, packages or
+# categories: the ones that failed, after a fix. It then shows more of what each failure wrote.
 name: tools
 on:
   schedule:
     - cron: "31 0 * * 1"   # Mondays at 00:31 UTC, after the test of the installation
   workflow_dispatch:
+    inputs:
+      names:
+        description: Tools, packages or categories, separated by spaces (all of them if empty)
+        type: string
 permissions:
   contents: read
 jobs:
@@ -15,14 +22,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+        part: ${{ fromJSON(inputs.names && '[0]' || '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]') }}
+    env:
+      NAMES: ${{ inputs.names }}
     steps:
       - uses: actions/checkout@v7
-      - run: PART=${{ matrix.part }}/20 tests/tools.sh
+      - run: |
+          if [ -n "$NAMES" ]; then
+            read -r -a names <<< "$NAMES"
+            DETAILS=200 tests/tools.sh "${names[@]}"
+          else
+            PART=${{ matrix.part }}/20 tests/tools.sh
+          fi
       - if: failure()
         run: |
           {
-            echo "### Part ${{ matrix.part }} of 20: what does not open"
+            echo "### ${NAMES:-Part ${{ matrix.part }} of 20}: what does not open"
             echo '```'
             cat tests/results/* | grep ✖ || echo "The test stopped before it opened any tool"
             echo '```'

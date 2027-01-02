@@ -70,7 +70,8 @@ progress() {   # NAME LOG
 # what a command wrote, under the thing that failed
 details() { fold --spaces --width $((WIDTH - 8)) | sed "s/^/      $GREY│$RESET /"; }
 
-# runs a command or a function; if it fails, it shows the end of what it wrote
+# runs a command or a function; if it fails, it shows the end of what it wrote: its last 20
+# lines, or DETAILS=NUMBER
 run() {   # NAME COMMAND...
   local name=$1 start=$SECONDS result=0 log command progress
   shift
@@ -88,7 +89,7 @@ run() {   # NAME COMMAND...
     pass "$name" "$(time_since "$start")"
   else
     fail "$name" "$(time_since "$start")"
-    tail -n 20 "$log" | details
+    tail -n "${DETAILS:-20}" "$log" | details
   fi
   rm "$log"
   return $result
