@@ -24,7 +24,7 @@
 # /opt, which blackarch-update runs (system > update in the Openbox menu), also
 # updates itself first.
 #
-# Usage: ./bootstrap.sh     as your user, not as root; it takes no options
+# Usage: ./bootstrap.sh     as your user, not as root; --help shows the rest
 
 set -Eeuo pipefail
 
@@ -33,12 +33,14 @@ REPO_URL="https://github.com/jhonf-monterog"
 # the copies blackarch-update uses, whatever folder this was cloned into
 MODULES_DIR=/opt
 INSTALL_DIR="$MODULES_DIR/blackarch-bootstrap"
+# what the first installation takes, with its downloads and some room to build packages
+NEEDED_GB=5
 # in the order they run
 MODULES=(blackarch-packages-installer blackarch-openbox-installer)
 
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/blackarch-bootstrap"
 LOG_DIR="${STATE_DIR}/logs"
-LOG_FILE="${LOG_DIR}/bootstrap-$(date +%Y%m%d-%H%M%S).log"
+LOG_FILE="${LOG_DIR}/bootstrap-${RUN:=$(date +%Y%m%d-%H%M%S)}.log"
 
 # the copy in $INSTALL_DIR (blackarch-update), or the clone of a first install
 INSTALLED=0
@@ -46,24 +48,11 @@ COMMAND=./bootstrap.sh
 if [ "$SCRIPT_DIR" = "$INSTALL_DIR" ]; then INSTALLED=1; COMMAND=blackarch-update; fi
 
 . "$SCRIPT_DIR/common/functions.sh"
+. "$SCRIPT_DIR/steps/checks.sh"
 . "$SCRIPT_DIR/steps/repositories.sh"
+. "$SCRIPT_DIR/steps/copies.sh"
 
 # ---------------------------------------------------------------------------
-# checks: the modules do not repeat them
-
-preflight() {
-  if [ ! -f /etc/arch-release ] || ! command -v pacman >/dev/null; then
-    die "This does not look like Arch Linux (/etc/arch-release or pacman is missing)"
-  fi
-  [ "$(id -u)" -ne 0 ] ||
-    die "Run it as your regular user, not as root or with sudo (yay and makepkg refuse to run as root): $COMMAND"
-  command -v sudo >/dev/null ||
-    die "Sudo is missing: as root, run pacman -S sudo and give your user sudo rights"
-  command -v git >/dev/null || die "Git is missing: sudo pacman -S git"
-  # the copy in $INSTALL_DIR updates itself with git: a ZIP from GitHub cannot
-  [ -e "$SCRIPT_DIR/.git" ] ||
-    die "$SCRIPT_DIR is not a git clone, and it has to be one to update itself: git clone $REPO_URL/blackarch-bootstrap.git"
-}
 
 # sudo asks for the password once; this keeps it valid while the script and the modules run
 # (builds can take longer than sudo's 5 minutes)
@@ -71,7 +60,7 @@ sudo_keepalive() {
   sudo -v || die "Sudo failed: your user needs sudo rights"
   local main_pid=$$
   ( while kill -0 "$main_pid" 2>/dev/null; do sudo -n -v 2>/dev/null || true; sleep 60; done ) \
-    >/dev/null 2>&1 &
+    >/dev/null 2>&1 9<&- &
   KEEPALIVE_PID=$!
 }
 
@@ -82,7 +71,7 @@ run_module() {   # NAME
   echo
   msg "Module $name"
   echo "$name ($(version_of "$MODULES_DIR/$name"))" >> "$REPORT"
-  COMMON="$INSTALL_DIR/common/functions.sh" REPORT="$REPORT" "$MODULES_DIR/$name/install.sh" || code=$?
+  COMMON="$INSTALL_DIR/common/functions.sh" REPORT="$REPORT" "$MODULES_DIR/$name/install.sh" 9<&- || code=$?
   case $code in
     0) ;;
     2) FAILED=1 ;;
@@ -131,8 +120,12 @@ main() {
   exit "$FAILED"
 }
 
+read_options "$@"
 preflight
+only_one
+if [ "$ACTION" = restore ]; then restore "${FILES[@]}"; exit 0; fi
 mkdir -p "$LOG_DIR"
+remove_old_logs
 # what the last run did, one line for each thing: tests/ shows it while it runs
 REPORT="${STATE_DIR}/report"
 echo blackarch-bootstrap > "$REPORT"

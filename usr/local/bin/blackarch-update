@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # blackarch-update - updates blackarch-bootstrap and its modules and runs them again: system,
-# packages, Openbox layer and isolated environments. The menu (system > update) opens it.
+# packages, Openbox layer and isolated environments. The menu (system > update) opens it, and --help
+# shows its options.
 
-exec /opt/blackarch-bootstrap/bootstrap.sh
+exec /opt/blackarch-bootstrap/bootstrap.sh "$@"

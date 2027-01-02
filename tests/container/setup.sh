@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Leaves the container like a freshly installed Arch Linux, with a user who can use sudo.
+# Leaves the container like a freshly installed Arch Linux, with a user who can use sudo and has
+# some files that the installation replaces.
 
 set -euo pipefail
 . /test/common/output.sh
@@ -14,6 +15,11 @@ done
 run "User tester" useradd --create-home tester
 can_use_sudo() { echo 'tester ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/tester; }
 run "Sudo for tester" can_use_sudo
+has_files() {
+  echo "# before BlackArch" >> /home/tester/.bashrc
+  install -D /dev/stdin /etc/X11/xorg.conf.d/30-touchpad.conf <<< "# before BlackArch"
+}
+run "Files of tester" has_files
 
 # git takes the repositories to test from /test/repos, and not from GitHub
 chmod -R a+rX /test
