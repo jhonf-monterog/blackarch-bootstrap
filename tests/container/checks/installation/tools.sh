@@ -12,14 +12,16 @@ menu_is_complete() { ! comm -13 <(in_the_menu) <(in_opt_apps) | grep .; }
 check "Every tool of /opt/apps is in the menu" menu_is_complete
 
 # a tool is installed the first time it is opened
-installs() {   # TOOL DIRECTORY
+installs() {   # TOOL WHAT_IT_INSTALLS
   as_tester "/opt/apps/$1/run.sh --version"
-  test -d "$2"
+  test -e "$2"
 }
 check "An isolated tool installs" installs a2sv /var/lib/apps/envs/a2sv
 check "An isolated tool opens" as_tester "/opt/apps/a2sv/run.sh --version"
 check "An isolated tool opens by its name" as_tester "a2sv --version"
 check "An isolated tool opens by its name with sudo" as_tester "sudo a2sv --version"
+# on the desktop (DISPLAY), a tool without a terminal opens one: not when a program talks to it
+check "An isolated tool reads what another program sends it" as_tester "echo | DISPLAY=:9 a2sv --version"
 
 check "A Python library installs" installs jeangrey /var/lib/apps/envs/jeangrey
 python_library() { as_tester /opt/apps/jeangrey/run.sh | grep "is loaded"; }
@@ -29,6 +31,9 @@ check "A directory tool installs" installs tsh-sctp /usr/share/tsh-sctp
 check "A directory tool opens its directory" as_tester "/opt/apps/tsh-sctp/run.sh | grep Makefile"
 check "A directory tool opens by its name" as_tester "tsh-sctp | grep Makefile"
 check "A directory tool opens by its name with sudo" as_tester "sudo tsh-sctp | grep Makefile"
+
+# run.sh has a function with this name
+check "A tool with the name of a shell function installs" installs prepare /var/lib/apps/envs/hashcat-utils
 
 shortcuts() {
   ! grep -L "^DIRECTORY=''$" /opt/apps/*/run.sh | cut --delimiter / --fields 4 |
