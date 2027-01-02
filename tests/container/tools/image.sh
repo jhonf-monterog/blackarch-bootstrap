@@ -5,7 +5,6 @@
 
 set -euo pipefail
 umask 022
-export TERM=xterm
 . /test/common/output.sh
 
 heading setup.sh

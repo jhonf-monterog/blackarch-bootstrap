@@ -5,7 +5,6 @@
 
 set -euo pipefail
 umask 022   # docker exec can leave new files writable by everyone
-export TERM=xterm   # docker exec does not set it and the bash of tester needs it
 . /test/common/output.sh
 
 # runs all the checks of a directory, even if one fails, to show everything that is wrong

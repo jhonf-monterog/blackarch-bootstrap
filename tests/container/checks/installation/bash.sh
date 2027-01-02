@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#
+# The configuration of bash.
+
+. /test/common/functions.sh
+
+# shellcheck disable=SC2016  # the bash of tester reads the variable
+prompt() { as_tester 'echo "$PS1"' | grep --fixed-strings '\H'; }
+check "Bash has the BlackArch prompt" prompt
+
+# a script, cron or "ssh HOST COMMAND" have no terminal, and so no colors: bash says nothing
+silent() { ! env --unset=TERM runuser --login tester --command true 2>&1 | grep .; }
+check "Bash starts without messages when there is no terminal" silent
