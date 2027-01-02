@@ -8,7 +8,13 @@ time you open it.
 
 ## 1. Install
 
-As your user (it needs sudo), not as root:
+You need:
+
+- Arch Linux on a 64-bit Intel or AMD processor (x86_64)
+- a user who can use sudo
+- Internet, and 5 GB free; each tool that you open takes more
+
+As that user, not as root:
 
 ```bash
 $ sudo pacman --sync --refresh --sysupgrade --needed git
@@ -17,7 +23,8 @@ $ cd blackarch-bootstrap
 $ ./bootstrap.sh
 ```
 
-Then reboot the computer and log in by typing your username and password.
+Then reboot the computer and log in by typing your username and password. The keyboard is the Spanish one: if yours is
+another, choose it on the login screen before typing the password.
 
 ## 2. Usage
 
@@ -28,9 +35,30 @@ typing its name, with `sudo` if it needs root.
 
 ## 3. Update
 
-Open the menu and choose *system > update*. It replaces the configuration files, so changes made by hand are lost.
+Open the menu and choose *system > update*.
 
-## 4. Test
+Installing and updating replace the configuration files, such as `~/.bashrc` or `~/.vimrc`, and keep a copy of yours.
+The first command shows which ones were replaced, and the second puts one back, which updates then leave alone:
+
+```bash
+$ blackarch-update --restore
+$ blackarch-update --restore ~/.bashrc
+```
+
+## 4. If something fails
+
+Nothing is left half done: fix the cause and run the same command again. At the end, the lines with *FAILED* say what
+failed, and the last one where the whole log is.
+
+| Message | What to do |
+|---|---|
+| *Cannot reach the mirrors* | Check the network. If it works, the servers of `/etc/pacman.d/mirrorlist` do not answer: choose others |
+| *Another installation or update is running* | Wait until the other one ends |
+| *There are N GB free* | Make room. `sudo pacman --sync --clean` removes the packages that are downloaded and no longer installed |
+| *Could not update /opt/...* | Somebody changed the files of that directory: `sudo git -C /opt/... status` shows them |
+| A tool does not open | Open it from a terminal, to see why, and [tell it here](https://github.com/jhonf-monterog/blackarch-packages-installer/issues) |
+
+## 5. Test
 
 Installs everything in a clean Arch Linux container (requires Docker), updates it and checks the result, without
 changing your system.
@@ -42,7 +70,7 @@ $ ./test.sh
 
 If everything is correct, it ends with *Everything passed*, and you can use the desktop of the container in your browser,
 at <http://localhost:6080>; if not, it shows what failed. GitHub also runs it every Monday and each time that
-blackarch-bootstrap or an installer changes.
+blackarch-bootstrap or an installer changes, before the change gets to `main`.
 
 <!-- To edit the diagram, open docs/tests.svg in https://app.diagrams.net and save it. -->
 ![test.sh creates the container and runs main.sh inside it, which installs everything, checks it, updates it, checks it again, opens the desktop and checks it](docs/tests.svg)
@@ -64,3 +92,6 @@ $ ./tools.sh expose
 $ ./tools.sh code-audit
 $ ./tools.sh
 ```
+
+To propose a change, see [CONTRIBUTING.md](.github/CONTRIBUTING.md), and to tell about a vulnerability,
+[SECURITY.md](.github/SECURITY.md).
