@@ -17,6 +17,10 @@ contract() {   # MODULE
 }
 for module in "${MODULES[@]}"; do check "blackarch-bootstrap can run $module" contract "$module"; done
 
+# test.sh installs everything, so GitHub runs it when what installs changes
+tested() { test -f "$1/.github/workflows/test.yml"; }
+for repository in blackarch-bootstrap "${MODULES[@]}"; do check "GitHub runs test.sh when $repository changes" tested "$repository"; done
+
 in_order() { diff <(printf '%s\n' "${MODULES[@]}") <(sed --quiet 's/^MODULES=(\(.*\))$/\1/p' blackarch-bootstrap/bootstrap.sh | tr ' ' '\n'); }
 check "blackarch-bootstrap runs the two modules" in_order
 
