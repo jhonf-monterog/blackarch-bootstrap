@@ -6,7 +6,7 @@
 #
 # This script runs on your computer; what runs inside the container is in container/lint/.
 # It checks the same repositories as test.sh, also with SRC=DIRECTORY. GitHub runs it each time
-# that one of them changes (.github/workflows/lint.yml).
+# that one of them changes (.github/workflows/lint.yml), with its name in CHANGED.
 
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -23,7 +23,7 @@ run "Copies of the repositories in the container" docker cp --quiet "$REPOS" "$c
 run "Start of the container" docker start "$container"
 
 result=0
-docker exec --env LIVE --env WIDTH "$container" bash /test/lint/main.sh || result=1
+docker exec --env LIVE --env WIDTH --env CHANGED "$container" bash /test/lint/main.sh || result=1
 
 step "Result"
 if [ $result = 0 ]; then

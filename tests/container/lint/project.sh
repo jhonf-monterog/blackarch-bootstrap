@@ -35,6 +35,22 @@ submodules() {
 }
 check "blackarch-openbox-installer has the six configurations" submodules
 
+# what is installed is the version of each configuration that the installer has, and what is
+# checked here is the last one. When a configuration changes, the installer has to take it
+last_versions() {
+  local name
+  for name in blackarch-config-*; do
+    [ "$(git -C blackarch-openbox-installer rev-parse "HEAD:configs/$name")" = "$(git -C "$name" rev-parse HEAD)" ] ||
+      echo "$name: blackarch-openbox-installer has a version that is not the last one"
+  done | none
+}
+if [[ ${CHANGED:-} = blackarch-config-* ]] && ! last_versions >/dev/null; then
+  # GitHub checks the configuration that has just changed: the installer takes it after this
+  warn "blackarch-openbox-installer does not have the last version of $CHANGED yet"
+else
+  check "blackarch-openbox-installer has the last version of each configuration" last_versions
+fi
+
 only_its_files() {
   for directory in blackarch-config-*; do
     git -C "$directory" ls-files | grep --invert-match --extended-regexp '^(etc|usr|home|scripts|\.github)/|^(README\.md|LICENSE|\.gitignore)$' |

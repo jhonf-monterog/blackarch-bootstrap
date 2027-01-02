@@ -22,3 +22,5 @@ jobs:
           repository: jhonf-monterog/blackarch-bootstrap
           path: blackarch-bootstrap
       - run: SRC="$PWD" blackarch-bootstrap/tests/lint.sh
+        env:
+          CHANGED: ${{ github.event.repository.name }}
